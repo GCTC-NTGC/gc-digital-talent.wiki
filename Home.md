@@ -22,5 +22,4 @@ Home                        ← this page (release index)
 v2.71.0                     ← full analysis per release
 v2.70.0
 Runbooks/Rollback-Procedure ← decision tree, per-release safety table, restore steps
-Runbooks/Reverb-Setup       ← (coming soon)
 ```
