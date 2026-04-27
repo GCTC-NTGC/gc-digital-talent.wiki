@@ -202,19 +202,6 @@ Use this table when deciding whether `migrate:rollback` is safe or a database re
 | `2026_04_10_171836_add_last_sign_in_iss` | ✅ Yes | Drops column — non-critical data |
 | `2026_04_08_180346_update_development_program_interests` | ⚠️ Partial | Drops `community_development_program_id` — any data written to it after deploy is lost |
 
-### v2.70.0 → v2.69.3
-
-| Migration | Safe to rollback? | Notes |
-|-----------|------------------|-------|
-| `2026_04_07_174344_create_additional_community_development_program_pivots` | ✅ Yes | Drops two pivot tables |
-| `2026_04_02_184012_preset_dimissible_announcement` | ✅ Yes | Removes `updatedAt` and `isDismissible` from settings JSON |
-| `2026_03_30_200030_create_community_development_program_pivot` | ⚠️ Caution | Reverses `community_id` to non-nullable — will fail if any rows have null |
-| `2026_03_30_190143_add_community_contact_email` | ✅ Yes | Drops column |
-| `2026_03_30_183810_add_community_information_url` | ✅ Yes | Drops column |
-| `2026_03_24_133218_drop_legacy_candidate_status_columns` | ❌ **Do not rollback** | `down()` repopulates from lossy mapping — use database restore instead |
-| `2026_03_01_024542_add_referral_pause_columns_to_pool_candidates` | ✅ Yes | Drops three columns |
-
----
 
 ## After any rollback — mandatory actions
 
@@ -226,10 +213,3 @@ Use this table when deciding whether `migrate:rollback` is safe or a database re
 
 ---
 
-## Contacts
-
-| Role | Action |
-|------|--------|
-| Database restore | Coordinate with infrastructure team via IAC repo |
-| Azure DevOps pipeline | Release manager runs the pipeline |
-| Stakeholder communication | Release manager notifies |
