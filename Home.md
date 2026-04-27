@@ -1,1 +1,26 @@
-Welcome to the gc-digital-talent wiki!
+# GC Digital Talent — Release Wiki
+
+Internal release notes, deployment runbooks, and test plans. Separate from the [official GitHub Releases page](https://github.com/GCTC-NTGC/gc-digital-talent/releases).
+
+## Releases
+
+| Version | Date | Type | Risky Rollback | Deployment Steps |
+|---------|------|------|---------------|-----------------|
+| [v2.71.0](v2.71.0) | 2026-04-28 | Minor (BREAKING schema) | ⛔ Yes | ✅ Yes |
+| [v2.70.0](v2.70.0) | 2026-04-14 | Minor | ⛔ Yes | ✅ Yes |
+
+## How to use this wiki
+
+- **Before deploying** — read the Risky Rollback section and run any pre-flight SQL checks listed
+- **During deployment** — work through the Deployment Steps checklist in order
+- **After deployment** — use the Test Plan for UAT sign-off
+
+## Structure
+
+```
+Home                        ← this page (release index)
+v2.71.0                     ← full analysis per release
+v2.70.0
+Runbooks/Rollback-Procedure ← (coming soon)
+Runbooks/Reverb-Setup       ← (coming soon)
+```
