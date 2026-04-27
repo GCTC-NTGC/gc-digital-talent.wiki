@@ -62,7 +62,7 @@ Use when: API errors, database is intact, no data corruption.
 git diff v2.70.0..v2.71.0 --name-only -- 'api/database/migrations/*.php'
 ```
 
-Cross-reference with the [per-release rollback safety table](#per-release-migration-rollback-safety) below before proceeding.
+Cross-reference with the **Migration rollback safety** table on the affected release's wiki page (e.g. [v2.71.0](../v2.71.0#migration-rollback-safety)) before proceeding.
 
 ### 2. Roll back migrations
 
@@ -77,7 +77,7 @@ php artisan migrate:rollback --step=1
 # repeat until back to the target release's migration state
 ```
 
-> Check `migrate:status` after each step. Stop if you see a migration marked `risky rollback` in the table below — use a database restore instead.
+> Check `migrate:status` after each step. Stop if the release wiki page marks a migration as ❌ or ⚠️ — use a database restore instead.
 
 ### 3. Re-deploy the previous artifact
 
@@ -184,24 +184,6 @@ sudo systemctl restart reverb
 ```
 
 Check the Reverb logs for the root cause before restarting in production.
-
----
-
-## Per-release migration rollback safety
-
-Use this table when deciding whether `migrate:rollback` is safe or a database restore is needed.
-
-### v2.71.0 → v2.70.0
-
-| Migration | Safe to rollback? | Notes |
-|-----------|------------------|-------|
-| `2026_04_16_165303_create_development_program_user` | ✅ Yes | Drops `development_program_user` table — no user-facing data loss |
-| `2026_04_10_162756_update_development_program_nullable` | ✅ Yes | Makes columns nullable again — safe |
-| `2026_04_10_141222_add_development_program_abbreviation` | ✅ Yes | Drops column — data loss only if abbreviations were entered |
-| `2026_04_10_141210_add_development_program_information_url` | ✅ Yes | Drops column — data loss only if URLs were entered |
-| `2026_04_10_171836_add_last_sign_in_iss` | ✅ Yes | Drops column — non-critical data |
-| `2026_04_08_180346_update_development_program_interests` | ⚠️ Partial | Drops `community_development_program_id` — any data written to it after deploy is lost |
-
 
 ## After any rollback — mandatory actions
 
