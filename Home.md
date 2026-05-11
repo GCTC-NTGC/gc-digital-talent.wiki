@@ -6,6 +6,7 @@ Internal release notes, deployment runbooks, and test plans. Separate from the [
 
 | Version | Date | Type | Risky Rollback | Deployment Steps |
 |---------|------|------|---------------|-----------------|
+| [v2.72.0](v2.72.0) | 2026-05-08 | Minor (BREAKING schema) | ⛔ Yes | ✅ Yes |
 | [v2.71.0](v2.71.0) | 2026-04-28 | Minor (BREAKING schema) | ⛔ Yes | ✅ Yes |
 | [v2.70.0](v2.70.0) | 2026-04-14 | Minor | ⛔ Yes | ✅ Yes |
 
@@ -19,7 +20,8 @@ Internal release notes, deployment runbooks, and test plans. Separate from the [
 
 ```
 Home                        ← this page (release index)
-v2.71.0                     ← full analysis per release
+v2.72.0                     ← full analysis per release
+v2.71.0
 v2.70.0
 Runbooks/Rollback-Procedure ← decision tree, per-release safety table, restore steps
 ```
