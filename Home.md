@@ -6,7 +6,7 @@ Internal release notes, deployment runbooks, and test plans. Separate from the [
 
 | Version | Date | Type | Risky Rollback | Deployment Steps |
 |---------|------|------|---------------|-----------------|
-| [v2.77.5](v2.77.5) | 2026-07-28 | Patch | ✅ No migrations | — |
+| [v2.77.5](v2.77.5) | 2026-07-28 | Patch | ⚠️ Check | — |
 | [v2.75.3](v2.75.3) | 2026-07-07 | Patch | ✅ No migrations | — |
 | [v2.77.0](v2.77.0) | 2026-07-17 | Minor (BREAKING schema) | ⛔ Yes | ✅ Yes |
 | [v2.76.1](v2.76.1) | 2026-07-08 | Minor (BREAKING schema) | ⚠️ Check | — |
