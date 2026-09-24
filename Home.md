@@ -27,35 +27,3 @@ Internal release notes, deployment runbooks, and test plans. Separate from the [
 | [v2.71.0](v2.71.0) | 2026-04-28 | Minor (BREAKING schema) | ⛔ Yes | ✅ Yes |
 | [v2.70.0](v2.70.0) | 2026-04-14 | Minor | ⛔ Yes | ✅ Yes |
 
-## How to use this wiki
-
-- **Before deploying** — read the Risky Rollback section and run any pre-flight SQL checks listed
-- **During deployment** — work through the Deployment Steps checklist in order
-- **After deployment** — use the Test Plan for UAT sign-off
-
-## Structure
-
-```
-Home                        ← this page (release index)
-v2.81.1                     ← full analysis per release
-v2.81.0                     ← full analysis per release
-v2.80.1                     ← full analysis per release
-v2.80.0                     ← full analysis per release
-v2.79.0                     ← full analysis per release
-v2.78.0                     ← full analysis per release
-v2.77.5                     ← full analysis per release
-v2.75.3                     ← full analysis per release
-v2.77.0                     ← full analysis per release
-v2.76.1                     ← full analysis per release
-v2.76.0                     ← full analysis per release
-v2.75.1                     ← full analysis per release
-v2.74.2                     ← full analysis per release
-v2.75.0                     ← full analysis per release
-v2.74.0                     ← full analysis per release
-v2.73.0                     ← full analysis per release
-v2.72.2                     ← full analysis per release
-v2.72.0                     ← full analysis per release
-v2.71.0
-v2.70.0
-Runbooks/Rollback-Procedure ← decision tree, per-release safety table, restore steps
-```
