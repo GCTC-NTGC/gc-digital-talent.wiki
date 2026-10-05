@@ -178,13 +178,20 @@ def main():
     def trend(i):
         if i == 0:
             return ""
-        d = leak[i] - leak[i - 1]
-        return f" (↓ {-d} vs {qs[i-1]})" if d < 0 else f" (↑ {d} vs {qs[i-1]})" if d > 0 else f" (same as {qs[i-1]})"
+        p = leak[i - 1]
+        return f" (down from {p} in {qs[i-1]})" if leak[i] < p else f" (up from {p} in {qs[i-1]})" if leak[i] > p else f" (same as {qs[i-1]})"
 
     def title(r):
         return "Security finding (details kept private)" if r["src"] == "HackerOne" else r["title"].replace("🐛", "").strip().replace("|", "\\|")
 
     n = len(qs) - 1
+
+    def extra(i):
+        """Outside reports for quarter i, leaving out any that are zero."""
+        b = bounds(qs[i])
+        parts = [f"{cell(h1[i], *b, sources=['HackerOne'])} from HackerOne"] if h1[i] else []
+        parts += [f"{cell(a11y[i], *b, sources=['Accessibility audit'])} from the accessibility audit"] if a11y[i] else []
+        return (", plus " + " and ".join(parts)) if parts else ""
     cb = bounds(cur)
     nice = lambda v: next(x for x in (2, 4, 5, 6, 8, 10, 12, 16, 20, 24, 28, 32, 40, 50, 60, 80, 100) if x >= v)
     src_cur = [(s, sum(r["src"] == s for r in by_q[cur])) for s in SOURCES]
@@ -199,7 +206,7 @@ def main():
     L = [f"# Prod Bugs {cur}", "", "← [All prod bug reports](Prod-Bug-Reports)", "",
          f"**Fiscal quarter:** {cur} ({span(cur)})  ",
          f"**Generated:** {today.isoformat()} from the **Found by**, **Found in** and **Bug type** fields on [project {PROJECT}](https://github.com/orgs/{ORG}/projects/{PROJECT})  ",
-         f"**Bugs found in prod:** {cell(leak[n], *cb, sources=NOT_H1)}{trend(n)}, plus {cell(h1[n], *cb, sources=['HackerOne'])} from HackerOne and {cell(a11y[n], *cb, sources=['Accessibility audit'])} from the accessibility audit  ",
+         f"**Bugs found in prod:** {cell(leak[n], *cb, sources=NOT_H1)}{trend(n)}{extra(n)}  ",
          f"**Per release:** {per_rel[n]:.1f} ({leak[n]} bugs, {rel[cur]} full releases)  ",
          f"**Patch releases:** {patch[cur]}  ",
          f"**Open at quarter end:** {still_open[n]}", "",
