@@ -269,7 +269,7 @@ def main():
     L += ["", "---", "",
           "## 📋 Notes", "",
           "- **Found by:** Help desk (issue has the `help desk` label, or was opened by help desk staff), Client to dev lead, Prod monitoring (prod logs or Azure Monitor), HackerOne, Smoke testing (a team member testing in prod).",
-          "- **Found in:** only Prod is counted here. UAT issues are tracked on the board with Found in = UAT.",
+          "- **Found in:** Prod, UAT or Local. Only Prod is counted here; UAT and Local issues are tracked on the board.",
           "- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.",
           "- **How prod bugs were found for this report:** the `help desk` label, \"Prod\" in the title, HackerOne and `security` issues, issues opened by the help desk, and a keyword search of every Bug for prod, production, talent.canada.ca, Azure, client and \"reported by\". A bug only counts once **Found by** is set on the board.",
           "- Releases include patch releases. Archived board items are left out.",
