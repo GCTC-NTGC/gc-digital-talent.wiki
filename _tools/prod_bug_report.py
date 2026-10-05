@@ -34,7 +34,7 @@ def fetch_items():
     sel = lambda f: '%s:fieldValueByName(name:"%s"){... on ProjectV2ItemFieldSingleSelectValue{name}}' % f
     q = """query($cursor:String){organization(login:"%s"){projectV2(number:%d){items(first:100,after:$cursor){
       pageInfo{hasNextPage endCursor}
-      nodes{%s %s %s content{... on Issue{number title state createdAt closedAt}}}}}}}""" % (
+      nodes{%s %s %s content{... on Issue{number title state stateReason createdAt closedAt}}}}}}}""" % (
         ORG, PROJECT, sel(("src", "Found by")), sel(("where", "Found in")), sel(("type", "Bug type")))
     rows, cursor = [], None
     while True:
@@ -139,6 +139,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("outdir", help="wiki checkout (or any folder) to write the page into")
     ap.add_argument("--start", default="2025-04-01", help="first day of the trend window (start of a fiscal quarter)")
+    ap.add_argument("--review", help="JSON of archived and waiting-for-decision issues to list openly")
     ap.add_argument("--quarter", help="fiscal quarter to report on, e.g. 'FY2026-27 Q2' (default: last finished quarter)")
     a = ap.parse_args()
     today = date.today()
@@ -154,9 +155,12 @@ def main():
     no_h1 = [r for r in rows if r["src"] != "HackerOne"]
     leak = [sum(r["src"] != "HackerOne" for r in by_q[k]) for k in qs]
     h1 = [sum(r["src"] == "HackerOne" for r in by_q[k]) for k in qs]
-    # Fixed and open count every prod bug, HackerOne included, so a row adds up:
-    # open last quarter + found + HackerOne - fixed = open at quarter end.
-    fixed = [sum(1 for r in rows if r["closedAt"] and quarter(r["closedAt"]) == k) for k in qs]
+    # Fixed, closed-not-fixed and open count every prod bug, HackerOne included, so a row adds up:
+    # open last quarter + found + HackerOne - fixed - closed not fixed = open at quarter end.
+    closed_in = lambda k: [r for r in rows if r["closedAt"] and quarter(r["closedAt"]) == k]
+    fixed = [sum(r["stateReason"] == "COMPLETED" for r in closed_in(k)) for k in qs]
+    not_fixed = [sum(r["stateReason"] != "COMPLETED" for r in closed_in(k)) for k in qs]
+    not_fixed_list = sorted((r for r in rows if r["closedAt"] and r["stateReason"] != "COMPLETED"), key=lambda r: r["number"])
     still_open = [sum(1 for r in rows if quarter(r["createdAt"]) <= k and not (r["closedAt"] and quarter(r["closedAt"]) <= k)) for k in qs]
     found_all = [leak[i] + h1[i] for i in range(len(qs))]
     per_rel = [leak[i] / rel[k] if rel[k] else 0 for i, k in enumerate(qs)]
@@ -194,8 +198,42 @@ def main():
          f"**Per release:** {per_rel[n]:.1f} ({leak[n]} bugs, {rel[cur]} releases)  ",
          f"**Open at quarter end:** {still_open[n]}", "",
          "> Every count links to the Bug Report board filtered to those exact issues. Fix a wrong value on the board and the next run picks it up.", "",
-         "---", "",
-         f"## 🗓️ {cur} at a glance", "",
+         "---", ""]
+    L += [f"## 📈 Trend since {qs[0]}", "",
+          "### Bugs reaching prod", "",
+          "**Found in prod** leaves out HackerOne, and so does **Per release**: they measure what releases let through. "
+          "**Fixed**, **Closed, not fixed** and **Open** include HackerOne, so each row adds up: "
+          "open last quarter + found + HackerOne − fixed − closed, not fixed = open at quarter end. "
+          "They count issues closed that quarter, including ones found earlier. **Closed, not fixed** means closed as not planned or as a duplicate.", "",
+          xy("All prod bugs found, incl. HackerOne (bars) vs fixed (line)", short, [("bar", found_all), ("line", fixed)], "Bugs",
+             ["#56606c", "#eb6834"], nice(max(found_all + fixed))), "",
+          xy("Bugs per release (not counting HackerOne)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
+          "| Quarter | Found in prod | HackerOne | Fixed | Closed, not fixed | Open at quarter end | Releases | Per release |",
+          "|---------|--------------:|----------:|------:|------------------:|--------------------:|---------:|------------:|"]
+    for i, k in enumerate(qs):
+        b, qb = ("**" if k == cur else ""), bounds(k)
+        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {cell(h1[i], *qb, sources=['HackerOne'])} | {fixed[i]} | {not_fixed[i] or '–'} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} |")
+    L.append(f"\nPeak: **{leak[peak]}** in {qs[peak]}.")
+
+    L += ["", f"### Who found them since {qs[0]}", "",
+          pie(f"Who found them since {qs[0]}", src_all, [SRC_COLORS[s] for s, v in src_all if v]), "",
+          f"| Found by | Bugs | Median days to close (fixed or not) |", "|----------|-----:|------:|"]
+    for s in SOURCES:
+        rs = [r for r in rows if r["src"] == s]
+        d = [days(r["createdAt"], r["closedAt"]) for r in rs if r["closedAt"]]
+        L.append(f"| {s} | {cell(len(rs), *win, sources=[s])} | {f'{statistics.median(d):g}' if d else '–'} |")
+    L.append(f"| **Total** | {cell(len(rows), *win, bold=True)} | |")
+
+    L += ["", f"### Bug type since {qs[0]}", "",
+          pie(f"Bug type since {qs[0]}", type_all, [TYPE_COLORS[i] for i, (c, v) in enumerate(type_all) if v]), "",
+          "| Found by | " + " | ".join(cols) + " | Total |", "|----------|" + "------:|" * (len(cols) + 1)]
+    for s in SOURCES:
+        L.append(f"| {s} | " + " | ".join(cell(m[s][c], *win, sources=[s], types=[c]) if c != "Unclassified" else str(m[s][c] or "–") for c in cols)
+                 + f" | {cell(sum(m[s].values()), *win, sources=[s])} |")
+    L.append("| **Total** | " + " | ".join(cell(sum(m[s][c] for s in SOURCES), *win, bold=True, types=[c]) if c != "Unclassified" else f"**{sum(m[s][c] for s in SOURCES)}**" for c in cols)
+             + f" | {cell(len(rows), *win, bold=True)} |")
+
+    L += ["", "---", "", f"## 🗓️ {cur} at a glance", "",
          f"### Who found them in {cur}", "",
          pie(f"Who found them in {cur}", src_cur, [SRC_COLORS[s] for s, v in src_cur if v]), "",
          f"| Found by | {cur} | {prev or ''} |", "|----------|------:|------:|"]
@@ -213,53 +251,27 @@ def main():
     else:
         L.append("None.")
 
-    L += ["", "---", "", f"## 📈 Trend since {qs[0]}", "",
-          "### Bugs reaching prod", "",
-          "**Found in prod** leaves out HackerOne, and so does **Per release**: they measure what releases let through. "
-          "**Fixed** and **Open** include HackerOne, so each row adds up: open last quarter + found + HackerOne − fixed = open at quarter end. "
-          "Fixed counts every bug closed that quarter, including ones found earlier.", "",
-          xy("All prod bugs found, incl. HackerOne (bars) vs fixed (line)", short, [("bar", found_all), ("line", fixed)], "Bugs",
-             ["#56606c", "#eb6834"], nice(max(found_all + fixed))), "",
-          xy("Bugs per release (not counting HackerOne)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
-          "| Quarter | Found in prod | HackerOne | Fixed | Open at quarter end | Releases | Per release |",
-          "|---------|--------------:|----------:|------:|--------------------:|---------:|------------:|"]
-    for i, k in enumerate(qs):
-        b, qb = ("**" if k == cur else ""), bounds(k)
-        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {cell(h1[i], *qb, sources=['HackerOne'])} | {fixed[i]} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} |")
-    L.append(f"\nPeak: **{leak[peak]}** in {qs[peak]}.")
-
-    L += ["", f"### Who found them since {qs[0]}", "",
-          pie(f"Who found them since {qs[0]}", src_all, [SRC_COLORS[s] for s, v in src_all if v]), "",
-          f"| Found by | Bugs | Median days to close |", "|----------|-----:|------:|"]
-    for s in SOURCES:
-        rs = [r for r in rows if r["src"] == s]
-        d = [days(r["createdAt"], r["closedAt"]) for r in rs if r["closedAt"]]
-        L.append(f"| {s} | {cell(len(rs), *win, sources=[s])} | {f'{statistics.median(d):g}' if d else '–'} |")
-    L.append(f"| **Total** | {cell(len(rows), *win, bold=True)} | |")
-
-    L += ["", f"### Bug type since {qs[0]}", "",
-          pie(f"Bug type since {qs[0]}", type_all, [TYPE_COLORS[i] for i, (c, v) in enumerate(type_all) if v]), "",
-          "| Found by | " + " | ".join(cols) + " | Total |", "|----------|" + "------:|" * (len(cols) + 1)]
-    for s in SOURCES:
-        L.append(f"| {s} | " + " | ".join(cell(m[s][c], *win, sources=[s], types=[c]) if c != "Unclassified" else str(m[s][c] or "–") for c in cols)
-                 + f" | {cell(sum(m[s].values()), *win, sources=[s])} |")
-    L.append("| **Total** | " + " | ".join(cell(sum(m[s][c] for s in SOURCES), *win, bold=True, types=[c]) if c != "Unclassified" else f"**{sum(m[s][c] for s in SOURCES)}**" for c in cols)
-             + f" | {cell(len(rows), *win, bold=True)} |")
-
     L += ["", "---", "", "## 📂 Open right now", ""]
     L += [f"- {link(r['number'])} · {r['src']} · {title(r)} · open since {r['createdAt'][:10]}" for r in open_now] or ["None."]
 
-    L += ["", "---", "", "## ✅ Quarterly review", "",
-          f"- [ ] Every prod bug filed in {cur} has **Found by**, **Found in** and **Bug type** set on the board",
-          "- [ ] Bug type is right for every bug in the table above" + (f" (unclassified: {', '.join(link(x) for x in unclassified)})" if unclassified else ""),
-          "- [ ] Open bugs above have an owner and a target release",
-          "- [ ] Repeats of an earlier bug are linked to the original issue", "",
-          "---", "",
+    if a.review:
+        rv = json.load(open(a.review))
+        L += ["", "---", "", "## 🔍 Not counted yet", "",
+              "These look like prod bugs but aren't in the numbers above. Counts will change once they're settled.", "",
+              "**Archived on the board** (can't be tagged, so left out):", ""]
+        L += [f"- {link(n)} · {note}" for n, note in rv["archived"]]
+        L += ["", f"**Waiting for a decision** ({len(rv['review'])}):", ""]
+        L += [f"- {link(n)} · {note}" for n, note in rv["review"]]
+    if not_fixed_list:
+        L += ["", "**Closed without a fix** (counted as found, and as closed, not fixed):", ""]
+        L += [f"- {link(r['number'])} · {'duplicate' if r['stateReason'] == 'DUPLICATE' else 'not planned'} · {title(r)}" for r in not_fixed_list]
+
+    L += ["", "---", "",
           "## 📋 Notes", "",
-          "- **Found by:** Help desk (issue has the `help desk` label), Client to dev lead, Prod monitoring (prod logs or Azure Monitor), HackerOne, Smoke testing (a team member testing in prod).",
+          "- **Found by:** Help desk (issue has the `help desk` label, or was opened by help desk staff), Client to dev lead, Prod monitoring (prod logs or Azure Monitor), HackerOne, Smoke testing (a team member testing in prod).",
           "- **Found in:** only Prod is counted here. UAT issues are tracked on the board with Found in = UAT.",
           "- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.",
-          "- A bug is counted only once **Found by** is set. Client reports with no `help desk` label and no \"Prod\" in the title may be missing.",
+          "- **How prod bugs were found for this report:** the `help desk` label, \"Prod\" in the title, HackerOne and `security` issues, issues opened by the help desk, and a keyword search of every Bug for prod, production, talent.canada.ca, Azure, client and \"reported by\". A bug only counts once **Found by** is set on the board.",
           "- Releases include patch releases. Archived board items are left out.",
           "- Quarters are Government of Canada fiscal quarters (fiscal year starts April 1)."]
 

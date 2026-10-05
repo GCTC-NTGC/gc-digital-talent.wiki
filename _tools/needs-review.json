@@ -1,0 +1,28 @@
+{
+ "archived": [
+  [13344, "404s seen in prod logs (Prod monitoring)"],
+  [13446, "GraphiQL not loading in prod (Smoke testing)"],
+  [13517, "GraphiQL not working on prod site (Smoke testing)"]
+ ],
+ "review": [
+  [13763, "Talent placement tab timing out in prod, \"incidents reported\": who reported it?"],
+  [13865, "Decision missing from CSV download: found in prod?"],
+  [14037, "Notifications icon does nothing on IAP pages: found in prod?"],
+  [14254, "Nomination preview has an extra bullet: found in prod?"],
+  [14635, "Step number differs between assessment plan and candidates table, seen in prod: who found it?"],
+  [14667, "Application screening step not completing, seen in prod: who found it?"],
+  [14717, "Short cache lifetime for some assets in prod: who found it?"],
+  [14884, "Unexpected classification error in prod: logs or a user?"],
+  [15003, "Job alert emails not received: who reported it?"],
+  [15114, "Dual status for about 280 old applications in prod: who found it?"],
+  [15365, "Broken links reported by the LinkChecker tool: count as prod monitoring?"],
+  [16082, "French copy errors \"reported by a client\", filed by the help desk without the label: Help desk?"],
+  [16475, "Ambiguous column error on keyword search plus Excel download in prod: who found it?"],
+  [17015, "Apply now button styling on the jobs page: found in prod?"],
+  [17188, "Download full dataset not working for the Digital community: who reported it?"],
+  [17634, "Hydration mismatch on every page load: found in prod?"],
+  [17987, "Duplicate ApplicationInsights instance on IAP pages: found in prod?"],
+  [18007, "PreviewList styling on the job templates page: found in prod?"],
+  [13142, "Accessibility audit findings on the live site (also #13143, #14510, #14517, #17094): should accessibility testing count as a source?"]
+ ]
+}
