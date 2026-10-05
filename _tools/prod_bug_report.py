@@ -55,7 +55,9 @@ def fetch_items():
 def releases():
     out = subprocess.run(["gh", "release", "list", "-R", REPO, "--limit", "300", "--json", "tagName,publishedAt"],
                          capture_output=True, text=True, check=True).stdout
-    return [r["publishedAt"][:10] for r in json.loads(out) if r["tagName"].startswith("v") and "-" not in r["tagName"]]
+    # Full (minor) releases only, vX.Y.0. Patch releases are bug fixes, so they don't count as releases here.
+    return [r["publishedAt"][:10] for r in json.loads(out)
+            if r["tagName"].startswith("v") and "-" not in r["tagName"] and r["tagName"].endswith(".0")]
 
 
 def quarter(d):
@@ -197,7 +199,7 @@ def main():
          f"**Fiscal quarter:** {cur} ({span(cur)})  ",
          f"**Generated:** {today.isoformat()} from the **Found by**, **Found in** and **Bug type** fields on [project {PROJECT}](https://github.com/orgs/{ORG}/projects/{PROJECT})  ",
          f"**Bugs found in prod:** {cell(leak[n], *cb, sources=NOT_H1)}{trend(n)}, plus {cell(h1[n], *cb, sources=['HackerOne'])} from HackerOne and {cell(a11y[n], *cb, sources=['Accessibility audit'])} from the accessibility audit  ",
-         f"**Per release:** {per_rel[n]:.1f} ({leak[n]} bugs, {rel[cur]} releases)  ",
+         f"**Per release:** {per_rel[n]:.1f} ({leak[n]} bugs, {rel[cur]} full releases)  ",
          f"**Open at quarter end:** {still_open[n]}", "",
          "> Every count links to the Bug Report board filtered to those exact issues. Fix a wrong value on the board and the next run picks it up.", "",
          "---", ""]
@@ -210,7 +212,7 @@ def main():
           xy("All prod bugs found, incl. outside reports (bars) vs fixed (line)", short, [("bar", found_all), ("line", fixed)], "Bugs",
              ["#56606c", "#eb6834"], nice(max(found_all + fixed))), "",
           xy("Bugs per release (not counting outside reports)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
-          "| Quarter | Found in prod | HackerOne | Accessibility audit | Fixed | Open at quarter end | Releases | Per release |",
+          "| Quarter | Found in prod | HackerOne | Accessibility audit | Fixed | Open at quarter end | Full releases | Per release |",
           "|---------|--------------:|----------:|--------------------:|------:|--------------------:|---------:|------------:|"]
     for i, k in enumerate(qs):
         b, qb = ("**" if k == cur else ""), bounds(k)
@@ -263,7 +265,7 @@ def main():
           "- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.",
           "- **How prod bugs were found for this report:** the `help desk` label, \"Prod\" in the title, HackerOne and `security` issues, issues opened by the help desk, and a keyword search of every Bug for prod, production, talent.canada.ca, Azure, client and \"reported by\". A bug only counts once **Found by** is set on the board.",
           "- Left out of every count: archived board items, issues closed as not planned or as a duplicate, UAT and local issues, and feature requests.",
-          "- Releases include patch releases.",
+          "- **Per release** divides by full releases (vX.Y.0). Patch releases are bug fixes, so they aren't counted as releases.",
           "- Quarters are Government of Canada fiscal quarters (fiscal year starts April 1)."]
 
     page = "Prod-Bugs-" + cur.replace(" ", "-")
