@@ -1,6 +1,6 @@
-# GC Digital Talent — Release Wiki
+# GC Digital Talent — Engineering Wiki
 
-Internal release notes, deployment runbooks, and test plans. Separate from the [official GitHub Releases page](https://github.com/GCTC-NTGC/gc-digital-talent/releases).
+Release notes, deployment runbooks, test plans and quality reports for the dev team. Separate from the [official GitHub Releases page](https://github.com/GCTC-NTGC/gc-digital-talent/releases).
 
 ## Reports
 
