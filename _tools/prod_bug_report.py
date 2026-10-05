@@ -154,8 +154,11 @@ def main():
     no_h1 = [r for r in rows if r["src"] != "HackerOne"]
     leak = [sum(r["src"] != "HackerOne" for r in by_q[k]) for k in qs]
     h1 = [sum(r["src"] == "HackerOne" for r in by_q[k]) for k in qs]
-    fixed = [sum(1 for r in no_h1 if r["closedAt"] and quarter(r["closedAt"]) == k) for k in qs]
-    still_open = [sum(1 for r in no_h1 if quarter(r["createdAt"]) <= k and not (r["closedAt"] and quarter(r["closedAt"]) <= k)) for k in qs]
+    # Fixed and open count every prod bug, HackerOne included, so a row adds up:
+    # open last quarter + found + HackerOne - fixed = open at quarter end.
+    fixed = [sum(1 for r in rows if r["closedAt"] and quarter(r["closedAt"]) == k) for k in qs]
+    still_open = [sum(1 for r in rows if quarter(r["createdAt"]) <= k and not (r["closedAt"] and quarter(r["closedAt"]) <= k)) for k in qs]
+    found_all = [leak[i] + h1[i] for i in range(len(qs))]
     per_rel = [leak[i] / rel[k] if rel[k] else 0 for i, k in enumerate(qs)]
     peak = max(range(len(qs)), key=lambda i: leak[i])
     short = [k[4:9] + k[-3:] for k in qs]  # "25-26 Q1"
@@ -175,6 +178,15 @@ def main():
     n = len(qs) - 1
     cb = bounds(cur)
     nice = lambda v: next(x for x in (4, 8, 12, 16, 20, 24, 28, 32, 40, 50, 60, 80, 100) if x >= v)
+    src_cur = [(s, sum(r["src"] == s for r in by_q[cur])) for s in SOURCES]
+    src_all = [(s, sum(r["src"] == s for r in rows)) for s in SOURCES]
+    pb = bounds(prev) if prev else None
+    m = defaultdict(Counter)
+    for r in rows:
+        m[r["src"]][r["kind"]] += 1
+    cols = TYPES + (["Unclassified"] if any(r["kind"] == "Unclassified" for r in rows) else [])
+    type_all = [(c, sum(m[s][c] for s in SOURCES)) for c in cols]
+
     L = [f"# Prod Bugs {cur}", "",
          f"**Fiscal quarter:** {cur} ({span(cur)})  ",
          f"**Generated:** {today.isoformat()} from the **Found by**, **Found in** and **Bug type** fields on [project {PROJECT}](https://github.com/orgs/{ORG}/projects/{PROJECT})  ",
@@ -183,49 +195,16 @@ def main():
          f"**Open at quarter end:** {still_open[n]}", "",
          "> Every count links to the Bug Report board filtered to those exact issues. Fix a wrong value on the board and the next run picks it up.", "",
          "---", "",
-         "## 📉 Bugs reaching prod", "",
-         "Not counting HackerOne. Fixed counts every bug closed that quarter, including ones found earlier.", "",
-         xy("Found in prod (bars) vs fixed (line), per quarter", short, [("bar", leak), ("line", fixed)], "Bugs",
-            ["#56606c", "#eb6834"], nice(max(leak + fixed))), "",
-         xy("Bugs per release", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
-         "| Quarter | Found in prod | Fixed | Open at quarter end | Releases | Per release | HackerOne |",
-         "|---------|--------------:|------:|--------------------:|---------:|------------:|----------:|"]
-    for i, k in enumerate(qs):
-        b, qb = ("**" if k == cur else ""), bounds(k)
-        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {fixed[i]} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} | {cell(h1[i], *qb, sources=['HackerOne'])} |")
-    L.append(f"\nPeak: **{leak[peak]}** in {qs[peak]}.")
-
-    src_cur = [(s, sum(r["src"] == s for r in by_q[cur])) for s in SOURCES]
-    src_all = [(s, sum(r["src"] == s for r in rows)) for s in SOURCES]
-    pb = bounds(prev) if prev else None
-    L += ["", "---", "", "## 🔎 Who found them", "",
-          pie(f"Who found them in {cur}", src_cur, [SRC_COLORS[s] for s, v in src_cur if v]), "",
-          pie(f"Who found them since {qs[0]}", src_all, [SRC_COLORS[s] for s, v in src_all if v]), "",
-          f"| Found by | {cur} | {prev or ''} | Since {qs[0]} | Median days to close |",
-          "|----------|------:|------:|------:|------:|"]
+         f"## 🗓️ {cur} at a glance", "",
+         f"### Who found them in {cur}", "",
+         pie(f"Who found them in {cur}", src_cur, [SRC_COLORS[s] for s, v in src_cur if v]), "",
+         f"| Found by | {cur} | {prev or ''} |", "|----------|------:|------:|"]
     for s in SOURCES:
-        rs = [r for r in rows if r["src"] == s]
-        d = [days(r["createdAt"], r["closedAt"]) for r in rs if r["closedAt"]]
         c = sum(r["src"] == s for r in by_q[cur]); p = sum(r["src"] == s for r in by_q[prev]) if prev else 0
-        L.append(f"| {s} | {cell(c, *cb, sources=[s])} | {cell(p, *pb, sources=[s]) if prev else ''} | "
-                 f"{cell(len(rs), *win, sources=[s])} | {f'{statistics.median(d):g}' if d else '–'} |")
-    L.append(f"| **Total** | {cell(len(by_q[cur]), *cb, bold=True)} | {cell(len(by_q[prev]), *pb, bold=True) if prev else ''} | {cell(len(rows), *win, bold=True)} | |")
+        L.append(f"| {s} | {cell(c, *cb, sources=[s])} | {cell(p, *pb, sources=[s]) if prev else ''} |")
+    L.append(f"| **Total** | {cell(len(by_q[cur]), *cb, bold=True)} | {cell(len(by_q[prev]), *pb, bold=True) if prev else ''} |")
 
-    m = defaultdict(Counter)
-    for r in rows:
-        m[r["src"]][r["kind"]] += 1
-    cols = TYPES + (["Unclassified"] if any(r["kind"] == "Unclassified" for r in rows) else [])
-    type_all = [(c, sum(m[s][c] for s in SOURCES)) for c in cols]
-    L += ["", f"### Bug type (since {qs[0]})", "",
-          pie(f"Bug type since {qs[0]}", type_all, [TYPE_COLORS[i] for i, (c, v) in enumerate(type_all) if v]), "",
-          "| Found by | " + " | ".join(cols) + " | Total |", "|----------|" + "------:|" * (len(cols) + 1)]
-    for s in SOURCES:
-        L.append(f"| {s} | " + " | ".join(cell(m[s][c], *win, sources=[s], types=[c]) if c != "Unclassified" else str(m[s][c] or "–") for c in cols)
-                 + f" | {cell(sum(m[s].values()), *win, sources=[s])} |")
-    L.append("| **Total** | " + " | ".join(cell(sum(m[s][c] for s in SOURCES), *win, bold=True, types=[c]) if c != "Unclassified" else f"**{sum(m[s][c] for s in SOURCES)}**" for c in cols)
-             + f" | {cell(len(rows), *win, bold=True)} |")
-
-    L += ["", "---", "", f"## 🐛 Bugs found in {cur}", ""]
+    L += ["", f"### Bugs found in {cur}", ""]
     if this_q:
         L += ["| Issue | Found by | Bug type | Status | Title |", "|-------|----------|----------|--------|-------|"]
         for r in this_q:
@@ -233,6 +212,39 @@ def main():
             L.append(f"| {link(r['number'])} | {r['src']} | {r['kind']} | {st} | {title(r)} |")
     else:
         L.append("None.")
+
+    L += ["", "---", "", f"## 📈 Trend since {qs[0]}", "",
+          "### Bugs reaching prod", "",
+          "**Found in prod** leaves out HackerOne, and so does **Per release**: they measure what releases let through. "
+          "**Fixed** and **Open** include HackerOne, so each row adds up: open last quarter + found + HackerOne − fixed = open at quarter end. "
+          "Fixed counts every bug closed that quarter, including ones found earlier.", "",
+          xy("All prod bugs found, incl. HackerOne (bars) vs fixed (line)", short, [("bar", found_all), ("line", fixed)], "Bugs",
+             ["#56606c", "#eb6834"], nice(max(found_all + fixed))), "",
+          xy("Bugs per release (not counting HackerOne)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
+          "| Quarter | Found in prod | HackerOne | Fixed | Open at quarter end | Releases | Per release |",
+          "|---------|--------------:|----------:|------:|--------------------:|---------:|------------:|"]
+    for i, k in enumerate(qs):
+        b, qb = ("**" if k == cur else ""), bounds(k)
+        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {cell(h1[i], *qb, sources=['HackerOne'])} | {fixed[i]} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} |")
+    L.append(f"\nPeak: **{leak[peak]}** in {qs[peak]}.")
+
+    L += ["", f"### Who found them since {qs[0]}", "",
+          pie(f"Who found them since {qs[0]}", src_all, [SRC_COLORS[s] for s, v in src_all if v]), "",
+          f"| Found by | Bugs | Median days to close |", "|----------|-----:|------:|"]
+    for s in SOURCES:
+        rs = [r for r in rows if r["src"] == s]
+        d = [days(r["createdAt"], r["closedAt"]) for r in rs if r["closedAt"]]
+        L.append(f"| {s} | {cell(len(rs), *win, sources=[s])} | {f'{statistics.median(d):g}' if d else '–'} |")
+    L.append(f"| **Total** | {cell(len(rows), *win, bold=True)} | |")
+
+    L += ["", f"### Bug type since {qs[0]}", "",
+          pie(f"Bug type since {qs[0]}", type_all, [TYPE_COLORS[i] for i, (c, v) in enumerate(type_all) if v]), "",
+          "| Found by | " + " | ".join(cols) + " | Total |", "|----------|" + "------:|" * (len(cols) + 1)]
+    for s in SOURCES:
+        L.append(f"| {s} | " + " | ".join(cell(m[s][c], *win, sources=[s], types=[c]) if c != "Unclassified" else str(m[s][c] or "–") for c in cols)
+                 + f" | {cell(sum(m[s].values()), *win, sources=[s])} |")
+    L.append("| **Total** | " + " | ".join(cell(sum(m[s][c] for s in SOURCES), *win, bold=True, types=[c]) if c != "Unclassified" else f"**{sum(m[s][c] for s in SOURCES)}**" for c in cols)
+             + f" | {cell(len(rows), *win, bold=True)} |")
 
     L += ["", "---", "", "## 📂 Open right now", ""]
     L += [f"- {link(r['number'])} · {r['src']} · {title(r)} · open since {r['createdAt'][:10]}" for r in open_now] or ["None."]
@@ -247,9 +259,9 @@ def main():
           "- **Found by:** Help desk (issue has the `help desk` label), Client to dev lead, Prod monitoring (prod logs or Azure Monitor), HackerOne, Smoke testing (a team member testing in prod).",
           "- **Found in:** only Prod is counted here. UAT issues are tracked on the board with Found in = UAT.",
           "- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.",
+          "- A bug is counted only once **Found by** is set. Client reports with no `help desk` label and no \"Prod\" in the title may be missing.",
           "- Releases include patch releases. Archived board items are left out.",
-          "- Quarters are Government of Canada fiscal quarters (fiscal year starts April 1).",
-          "- In early 2025 few bugs had an issue type, so FY2025-26 Q1 undercounts."]
+          "- Quarters are Government of Canada fiscal quarters (fiscal year starts April 1)."]
 
     page = "Prod-Bugs-" + cur.replace(" ", "-")
     open(f"{a.outdir}/{page}.md", "w").write("\n".join(L) + "\n")
