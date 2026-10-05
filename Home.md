@@ -2,6 +2,14 @@
 
 Internal release notes, deployment runbooks, and test plans. Separate from the [official GitHub Releases page](https://github.com/GCTC-NTGC/gc-digital-talent/releases).
 
+## Prod Bug Reports
+
+Quarterly report on bugs found in prod, by Government of Canada fiscal quarter. Built from the **Found by** field on [project 8](https://github.com/orgs/GCTC-NTGC/projects/8).
+
+| Fiscal quarter | Found in prod | Per release | Open at quarter end | HackerOne |
+|----------------|--------------:|------------:|--------------------:|----------:|
+| [FY2026-27 Q2](Prod-Bugs-FY2026-27-Q2) | 7 | 0.5 | 4 | 6 |
+
 ## Releases
 
 | Version | Date | Type | Risky Rollback | Deployment Steps |
