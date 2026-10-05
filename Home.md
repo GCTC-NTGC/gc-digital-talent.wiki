@@ -2,15 +2,9 @@
 
 Internal release notes, deployment runbooks, and test plans. Separate from the [official GitHub Releases page](https://github.com/GCTC-NTGC/gc-digital-talent/releases).
 
-## Prod Bug Reports
+## Reports
 
-Quarterly report on bugs found in prod, by Government of Canada fiscal quarter. Built from the **Found by**, **Found in** and **Bug type** fields on [project 8](https://github.com/orgs/GCTC-NTGC/projects/8). Every count links to the board.
-
-To regenerate after changing a field on the board, run `python3 _tools/prod_bug_report.py .` from a checkout of this wiki, then commit and push.
-
-| Fiscal quarter | Found in prod | Per release | Open at quarter end | HackerOne |
-|----------------|--------------:|------------:|--------------------:|----------:|
-| [FY2026-27 Q2](Prod-Bugs-FY2026-27-Q2) | [8](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Smoke%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22%2C%22Accessibility%22%20-reason%3A%22not%20planned%22%20-reason%3Aduplicate) | 1.1 | 7 | 6 |
+- [Prod Bug Reports](Prod-Bug-Reports): bugs found in prod each fiscal quarter, who found them, and bugs per release
 
 ## Releases
 

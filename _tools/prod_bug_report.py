@@ -5,8 +5,8 @@ Usage (from the wiki checkout):
     python3 _tools/prod_bug_report.py .                          # last finished fiscal quarter
     python3 _tools/prod_bug_report.py . --quarter "FY2026-27 Q2"  # redo a specific quarter
 
-Writes Prod-Bugs-<quarter>.md and adds or replaces that quarter's row in the
-"Prod Bug Reports" table on Home.md. Commit and push the wiki afterwards.
+Writes Prod-Bugs-<quarter>.md and adds or replaces that quarter's row on the
+Prod-Bug-Reports.md index page. Commit and push the wiki afterwards.
 Needs `gh` authenticated with read:org and project scopes.
 
 Every count on the page links to the Bug Report view filtered to the same issues, so it can be checked on the board.
@@ -196,7 +196,7 @@ def main():
     cols = TYPES + (["Unclassified"] if any(r["kind"] == "Unclassified" for r in rows) else [])
     type_all = [(c, sum(m[s][c] for s in SOURCES)) for c in cols]
 
-    L = [f"# Prod Bugs {cur}", "",
+    L = [f"# Prod Bugs {cur}", "", "← [All prod bug reports](Prod-Bug-Reports)", "",
          f"**Fiscal quarter:** {cur} ({span(cur)})  ",
          f"**Generated:** {today.isoformat()} from the **Found by**, **Found in** and **Bug type** fields on [project {PROJECT}](https://github.com/orgs/{ORG}/projects/{PROJECT})  ",
          f"**Bugs found in prod:** {cell(leak[n], *cb, sources=NOT_H1)}{trend(n)}, plus {cell(h1[n], *cb, sources=['HackerOne'])} from HackerOne and {cell(a11y[n], *cb, sources=['Accessibility audit'])} from the accessibility audit  ",
@@ -266,20 +266,20 @@ def main():
     open(f"{a.outdir}/{page}.md", "w").write("\n".join(L) + "\n")
     print(f"wrote {a.outdir}/{page}.md: {len(this_q)} bugs in {cur}, {len(rows)} since {qs[0]}")
     row = f"| [{cur}]({page}) | [{leak[n]}]({board_url(*cb, sources=NOT_H1)}) | {per_rel[n]:.1f} | {still_open[n]} | {h1[n]} |"
-    update_home(f"{a.outdir}/Home.md", cur, row)
+    update_index(f"{a.outdir}/Prod-Bug-Reports.md", cur, row)
 
 
-def update_home(path, cur, row):
-    """Add or replace this quarter's row in the Prod Bug Reports table, newest first."""
+def update_index(path, cur, row):
+    """Add or replace this quarter's row in the table on the Prod Bug Reports index page, newest first."""
     try:
         lines = open(path).read().split("\n")
     except FileNotFoundError:
-        print("no Home.md here, skipped the Home row")
+        print("no Prod-Bug-Reports.md here, skipped the index row")
         return
     try:
         head = next(i for i, l in enumerate(lines) if l.startswith("| Fiscal quarter |"))
     except StopIteration:
-        print("no Prod Bug Reports table on Home.md, skipped the Home row")
+        print("no table on Prod-Bug-Reports.md, skipped the index row")
         return
     i, rows = head + 2, []
     while i < len(lines) and lines[i].startswith("|"):
@@ -287,7 +287,7 @@ def update_home(path, cur, row):
     rows = sorted([r for r in rows if not r.startswith(f"| [{cur}]")] + [row], reverse=True)
     lines[head + 2:head + 2] = rows
     open(path, "w").write("\n".join(lines))
-    print(f"updated the {cur} row on Home.md")
+    print(f"updated the {cur} row on Prod-Bug-Reports.md")
 
 
 if __name__ == "__main__":
