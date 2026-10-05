@@ -15,28 +15,8 @@
  ],
  "review": [
   [
-   14254,
-   "Nomination preview has an extra bullet: found in prod?"
-  ],
-  [
-   14635,
-   "Step number differs between assessment plan and candidates table, seen in prod: who found it?"
-  ],
-  [
-   14667,
-   "Application screening step not completing, seen in prod: who found it?"
-  ],
-  [
-   14717,
-   "Short cache lifetime for some assets in prod: who found it?"
-  ],
-  [
-   15114,
-   "Dual status for about 280 old applications in prod: who found it?"
-  ],
-  [
    15365,
-   "Broken links reported by the LinkChecker tool: count as prod monitoring?"
+   "Broken links found by a link checker run over the source code: not a prod find?"
   ],
   [
    16082,
@@ -44,23 +24,19 @@
   ],
   [
    16475,
-   "Ambiguous column error on keyword search plus Excel download in prod: who found it?"
-  ],
-  [
-   17015,
-   "Apply now button styling on the jobs page: found in prod?"
+   "Ambiguous column error on keyword search plus Excel download in prod: opened by gobyrne in prod. Client to dev lead if gobyrne is Gray?"
   ],
   [
    17188,
-   "Download full dataset not working for the Digital community: who reported it?"
+   "Download full dataset not working for the Digital community: opened by gobyrne in prod. Client to dev lead if gobyrne is Gray?"
   ],
   [
    17634,
-   "Hydration mismatch on every page load: found in prod?"
+   "Hydration mismatch on every page load, opened by Peter: seen in prod or found in code?"
   ],
   [
    17987,
-   "Duplicate ApplicationInsights instance on IAP pages: found in prod?"
+   "Duplicate ApplicationInsights instance on IAP pages, opened by Peter: seen in prod or found in code?"
   ],
   [
    18007,
