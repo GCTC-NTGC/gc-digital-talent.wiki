@@ -15,18 +15,6 @@
  ],
  "review": [
   [
-   13763,
-   "Talent placement tab timing out in prod, \"incidents reported\": who reported it?"
-  ],
-  [
-   13865,
-   "Decision missing from CSV download: found in prod?"
-  ],
-  [
-   14037,
-   "Notifications icon does nothing on IAP pages: found in prod?"
-  ],
-  [
    14254,
    "Nomination preview has an extra bullet: found in prod?"
   ],
@@ -41,10 +29,6 @@
   [
    14717,
    "Short cache lifetime for some assets in prod: who found it?"
-  ],
-  [
-   15003,
-   "Job alert emails not received: who reported it?"
   ],
   [
    15114,
