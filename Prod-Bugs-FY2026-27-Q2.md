@@ -1,10 +1,12 @@
 # Prod Bugs FY2026-27 Q2
 
 **Fiscal quarter:** FY2026-27 Q2 (Jul–Sep 2026)  
-**Generated:** 2026-10-05 from the **Found by** field on [project 8](https://github.com/orgs/GCTC-NTGC/projects/8)  
-**Bugs found in prod:** 7 (↓ 8 vs FY2026-27 Q1), plus 6 from HackerOne  
-**Per release:** 0.5 (7 bugs, 15 releases)  
+**Generated:** 2026-10-05 from the **Found by**, **Found in** and **Bug type** fields on [project 8](https://github.com/orgs/GCTC-NTGC/projects/8)  
+**Bugs found in prod:** [5](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) (↓ 10 vs FY2026-27 Q1), plus [6](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) from HackerOne  
+**Per release:** 0.3 (5 bugs, 15 releases)  
 **Open at quarter end:** 4
+
+> Every count links to the Bug Report board filtered to those exact issues. Fix a wrong value on the board and the next run picks it up.
 
 ---
 
@@ -18,8 +20,8 @@ xychart-beta
     title "Found in prod (bars) vs fixed (line), per quarter"
     x-axis ["25-26 Q1", "25-26 Q2", "25-26 Q3", "25-26 Q4", "26-27 Q1", "26-27 Q2"]
     y-axis "Bugs" 0 --> 20
-    bar [6, 14, 19, 14, 15, 7]
-    line [2, 16, 16, 14, 14, 9]
+    bar [6, 14, 18, 14, 15, 5]
+    line [2, 16, 16, 13, 14, 7]
 ```
 
 ```mermaid
@@ -28,28 +30,27 @@ xychart-beta
     title "Bugs per release"
     x-axis ["25-26 Q1", "25-26 Q2", "25-26 Q3", "25-26 Q4", "26-27 Q1", "26-27 Q2"]
     y-axis "Bugs per release" 0 --> 2.0
-    line [0.55, 1, 1.58, 0.88, 1.5, 0.47]
+    line [0.55, 1, 1.5, 0.88, 1.5, 0.33]
 ```
 
 | Quarter | Found in prod | Fixed | Open at quarter end | Releases | Per release | HackerOne |
 |---------|--------------:|------:|--------------------:|---------:|------------:|----------:|
-| FY2025-26 Q1 | 6 | 2 | 4 | 11 | 0.5 | 0 |
-| FY2025-26 Q2 | 14 | 16 | 2 | 14 | 1.0 | 0 |
-| FY2025-26 Q3 | 19 | 16 | 5 | 12 | 1.6 | 0 |
-| FY2025-26 Q4 | 14 | 14 | 5 | 16 | 0.9 | 6 |
-| FY2026-27 Q1 | 15 | 14 | 6 | 10 | 1.5 | 1 |
-| **FY2026-27 Q2** | **7** | 9 | 4 | 15 | 0.5 | 6 |
+| FY2025-26 Q1 | [6](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2025-06-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 2 | 4 | 11 | 0.5 | – |
+| FY2025-26 Q2 | [14](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-07-01..2025-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 16 | 2 | 14 | 1.0 | – |
+| FY2025-26 Q3 | [18](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-10-01..2025-12-31%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 16 | 4 | 12 | 1.5 | – |
+| FY2025-26 Q4 | [14](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-01-01..2026-03-31%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 13 | 5 | 16 | 0.9 | [6](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-01-01..2026-03-31%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
+| FY2026-27 Q1 | [15](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 14 | 6 | 10 | 1.5 | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
+| **FY2026-27 Q2** | [**5**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 7 | 4 | 15 | 0.3 | [6](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
 
-Peak: **19** in FY2025-26 Q3.
+Peak: **18** in FY2025-26 Q3.
 
 ---
 
 ## 🔎 Who found them
 
 ```mermaid
-%%{init: {"themeVariables": {"pie1": "#2a78d6", "pie2": "#eb6834", "pie3": "#1baf7a", "pie4": "#eda100", "pie5": "#e87ba4", "pieStrokeColor": "#ffffff", "pieOuterStrokeWidth": "0px", "pieOpacity": "1"}, "pie": {"textPosition": 0.8}}}%%
+%%{init: {"themeVariables": {"pie1": "#eb6834", "pie2": "#1baf7a", "pie3": "#eda100", "pie4": "#e87ba4", "pieStrokeColor": "#ffffff", "pieOuterStrokeWidth": "0px", "pieOpacity": "1"}, "pie": {"textPosition": 0.8}}}%%
 pie showData title Who found them in FY2026-27 Q2
-    "Help desk" : 2
     "Client to dev lead" : 2
     "Prod monitoring" : 2
     "HackerOne" : 6
@@ -59,7 +60,7 @@ pie showData title Who found them in FY2026-27 Q2
 ```mermaid
 %%{init: {"themeVariables": {"pie1": "#2a78d6", "pie2": "#eb6834", "pie3": "#1baf7a", "pie4": "#eda100", "pie5": "#e87ba4", "pieStrokeColor": "#ffffff", "pieOuterStrokeWidth": "0px", "pieOpacity": "1"}, "pie": {"textPosition": 0.8}}}%%
 pie showData title Who found them since FY2025-26 Q1
-    "Help desk" : 49
+    "Help desk" : 46
     "Client to dev lead" : 4
     "Prod monitoring" : 15
     "HackerOne" : 13
@@ -68,19 +69,19 @@ pie showData title Who found them since FY2025-26 Q1
 
 | Found by | FY2026-27 Q2 | FY2026-27 Q1 | Since FY2025-26 Q1 | Median days to close |
 |----------|------:|------:|------:|------:|
-| Help desk | 2 | 8 | 49 | 4 |
-| Client to dev lead | 2 | – | 4 | 5.5 |
-| Prod monitoring | 2 | 5 | 15 | 2 |
-| HackerOne | 6 | 1 | 13 | 1 |
-| Team testing | 1 | 2 | 7 | 4 |
-| **Total** | **13** | **16** | **88** | |
+| Help desk | – | [8](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20found-by%3A%22Help%20desk%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [46](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 4 |
+| Client to dev lead | [2](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22Client%20to%20dev%20lead%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | – | [4](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Client%20to%20dev%20lead%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 5.5 |
+| Prod monitoring | [2](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [5](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [15](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 2 |
+| HackerOne | [6](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [13](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 1 |
+| Team testing | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [2](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [7](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | 4 |
+| **Total** | [**11**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [**16**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | [**85**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) | |
 
-### What kind of bug (since FY2025-26 Q1)
+### Bug type (since FY2025-26 Q1)
 
 ```mermaid
 %%{init: {"themeVariables": {"pie1": "#2a78d6", "pie2": "#eb6834", "pie3": "#1baf7a", "pie4": "#eda100", "pie5": "#e87ba4", "pie6": "#4a3aa7", "pieStrokeColor": "#ffffff", "pieOuterStrokeWidth": "0px", "pieOpacity": "1"}, "pie": {"textPosition": 0.8}}}%%
-pie showData title Bug kind since FY2025-26 Q1
-    "Functional failure" : 55
+pie showData title Bug type since FY2025-26 Q1
+    "Functional failure" : 52
     "Performance" : 5
     "Noisy logs" : 5
     "Sign-in and availability" : 4
@@ -90,27 +91,25 @@ pie showData title Bug kind since FY2025-26 Q1
 
 | Found by | Functional failure | Performance | Noisy logs | Sign-in and availability | Security | Config | UI polish | Total |
 |----------|------:|------:|------:|------:|------:|------:|------:|------:|
-| Help desk | 44 | 2 | – | – | 2 | – | 1 | 49 |
-| Client to dev lead | 1 | 2 | – | 1 | – | – | – | 4 |
-| Prod monitoring | 6 | 1 | 4 | 3 | 1 | – | – | 15 |
-| HackerOne | – | – | – | – | 13 | – | – | 13 |
-| Team testing | 4 | – | 1 | – | 1 | – | 1 | 7 |
-| **Total** | **55** | **5** | **5** | **4** | **17** | **0** | **2** | **88** |
+| Help desk | [41](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%20bug-type%3A%22Functional%20failure%22) | [2](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%20bug-type%3A%22Performance%22) | – | – | [2](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%20bug-type%3A%22Security%22) | – | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%20bug-type%3A%22UI%20polish%22) | [46](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
+| Client to dev lead | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Client%20to%20dev%20lead%22%20bug-type%3A%22Functional%20failure%22) | [2](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Client%20to%20dev%20lead%22%20bug-type%3A%22Performance%22) | – | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Client%20to%20dev%20lead%22%20bug-type%3A%22Sign-in%20and%20availability%22) | – | – | – | [4](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Client%20to%20dev%20lead%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
+| Prod monitoring | [6](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Functional%20failure%22) | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Performance%22) | [4](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Noisy%20logs%22) | [3](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Sign-in%20and%20availability%22) | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Security%22) | – | – | [15](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Prod%20monitoring%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
+| HackerOne | – | – | – | – | [13](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Security%22) | – | – | [13](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22HackerOne%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
+| Team testing | [4](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22) | – | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22Noisy%20logs%22) | – | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22Security%22) | – | [1](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22UI%20polish%22) | [7](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
+| **Total** | [**52**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22) | [**5**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Performance%22) | [**5**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Noisy%20logs%22) | [**4**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Sign-in%20and%20availability%22) | [**17**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Security%22) | – | [**2**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22UI%20polish%22) | [**85**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2025-04-01..2026-09-30%20found-by%3A%22Help%20desk%22%2C%22Client%20to%20dev%20lead%22%2C%22Prod%20monitoring%22%2C%22HackerOne%22%2C%22Team%20testing%22%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22) |
 
 ---
 
 ## 🐛 Bugs found in FY2026-27 Q2
 
-| Issue | Found by | Kind | Status | Title |
-|-------|----------|------|--------|-------|
+| Issue | Found by | Bug type | Status | Title |
+|-------|----------|----------|--------|-------|
 | [#17329](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17329) | Client to dev lead | Functional failure | Closed 2026-07-07 | [PROD] Some Talent Requests have incorrect status after running SyncTalentRequests script |
 | [#17468](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17468) | Client to dev lead | Performance | Closed 2026-07-21 | Prod \| No candidates found when removing workstream filter |
 | [#17715](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17715) | Team testing | Functional failure | Closed 2026-08-14 | UAT & Prod \| Talent Nominations download fail |
 | [#17840](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17840) | Prod monitoring | Sign-in and availability | Open | Prod - HTTP 500s on /app/gcdt persist after Pusher token fix |
 | [#17844](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17844) | Prod monitoring | Functional failure | Open | Overflow issue in prod with annualBudgetAllocation data type |
-| [#17926](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17926) | Help desk | Functional failure | Closed 2026-09-04 | Talent nominations: UAT issues identified during guide validation |
 | [#17970](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17970) | HackerOne | Security | Open | Security finding (details kept private) |
-| [#18024](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18024) | Help desk | Functional failure | Closed 2026-09-17 | Allow special applications without extending the process closing date |
 | [#18140](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18140) | HackerOne | Security | Closed 2026-09-25 | Security finding (details kept private) |
 | [#18141](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18141) | HackerOne | Security | Closed 2026-09-25 | Security finding (details kept private) |
 | [#18142](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18142) | HackerOne | Security | Closed 2026-09-25 | Security finding (details kept private) |
@@ -131,8 +130,8 @@ pie showData title Bug kind since FY2025-26 Q1
 
 ## ✅ Quarterly review
 
-- [ ] Every prod bug filed in FY2026-27 Q2 has **Found by** set on the board
-- [ ] Bug kind sorted for every bug in FY2026-27 Q2
+- [ ] Every prod bug filed in FY2026-27 Q2 has **Found by**, **Found in** and **Bug type** set on the board
+- [ ] Bug type is right for every bug in the table above
 - [ ] Open bugs above have an owner and a target release
 - [ ] Repeats of an earlier bug are linked to the original issue
 
@@ -140,8 +139,9 @@ pie showData title Bug kind since FY2025-26 Q1
 
 ## 📋 Notes
 
-- **Found by** options: Help desk (issue has the `help desk` label), Client to dev lead, Prod monitoring, HackerOne, Team testing.
-- Bug kind comes from reading each issue. HackerOne findings show as security findings without details.
-- Releases include patch releases. Archived board items and the CVD-019 parent issue are left out.
+- **Found by:** Help desk (issue has the `help desk` label), Client to dev lead, Prod monitoring, HackerOne, Team testing.
+- **Found in:** only Prod is counted here. UAT issues are tracked on the board with Found in = UAT.
+- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.
+- Releases include patch releases. Archived board items are left out.
 - Quarters are Government of Canada fiscal quarters (fiscal year starts April 1).
 - In early 2025 few bugs had an issue type, so FY2025-26 Q1 undercounts.
