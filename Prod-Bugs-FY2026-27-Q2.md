@@ -164,7 +164,11 @@ These are prod bugs, or look like them, but aren't in the numbers above.
 - [#13517](https://github.com/GCTC-NTGC/gc-digital-talent/issues/13517) · GraphiQL not working on prod site (Smoke testing)
 - [#13592](https://github.com/GCTC-NTGC/gc-digital-talent/issues/13592) · Dark mode colour contrast on the IAP page, mentions prod (Accessibility audit)
 
-**Closed without a fix** (counted as found, and as closed, not fixed):
+---
+
+## 🗂️ Closed without a fix
+
+Counted as found, and in the **Closed, not fixed** column.
 
 - [#13600](https://github.com/GCTC-NTGC/gc-digital-talent/issues/13600) · duplicate · Prod - Talent placement tab timing out with 50 users
 - [#13763](https://github.com/GCTC-NTGC/gc-digital-talent/issues/13763) · duplicate · Talent placement tab got really slow

@@ -265,7 +265,8 @@ def main():
             L += ["", f"**Waiting for a decision** ({len(rv['review'])}):", ""]
             L += [f"- {link(n)} · {note}" for n, note in rv["review"]]
     if not_fixed_list:
-        L += ["", "**Closed without a fix** (counted as found, and as closed, not fixed):", ""]
+        L += ["", "---", "", "## 🗂️ Closed without a fix", "",
+              "Counted as found, and in the **Closed, not fixed** column.", ""]
         L += [f"- {link(r['number'])} · {'duplicate' if r['stateReason'] == 'DUPLICATE' else 'not planned'} · {title(r)}" for r in not_fixed_list]
 
     L += ["", "---", "",
