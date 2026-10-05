@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta
 from urllib.parse import quote
 
 ORG, PROJECT, VIEW, REPO = "GCTC-NTGC", 8, 49, "GCTC-NTGC/gc-digital-talent"
-SOURCES = ["Help desk", "Client to dev lead", "Prod monitoring", "HackerOne", "Team testing"]
+SOURCES = ["Help desk", "Client to dev lead", "Prod monitoring", "HackerOne", "Smoke testing"]
 TYPES = ["Functional failure", "Performance", "Noisy logs", "Sign-in and availability", "Security", "Config", "UI polish"]
 NOT_H1 = [s for s in SOURCES if s != "HackerOne"]
 
@@ -107,7 +107,7 @@ def cell(n, start, end, bold=False, **kw):
 
 
 SRC_COLORS = {"Help desk": "#2a78d6", "Client to dev lead": "#eb6834", "Prod monitoring": "#1baf7a",
-              "HackerOne": "#eda100", "Team testing": "#e87ba4"}
+              "HackerOne": "#eda100", "Smoke testing": "#e87ba4"}
 TYPE_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#848b94"]
 
 
@@ -244,7 +244,7 @@ def main():
           "- [ ] Repeats of an earlier bug are linked to the original issue", "",
           "---", "",
           "## 📋 Notes", "",
-          "- **Found by:** Help desk (issue has the `help desk` label), Client to dev lead, Prod monitoring, HackerOne, Team testing.",
+          "- **Found by:** Help desk (issue has the `help desk` label), Client to dev lead, Prod monitoring (prod logs or Azure Monitor), HackerOne, Smoke testing (a team member testing in prod).",
           "- **Found in:** only Prod is counted here. UAT issues are tracked on the board with Found in = UAT.",
           "- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.",
           "- Releases include patch releases. Archived board items are left out.",
