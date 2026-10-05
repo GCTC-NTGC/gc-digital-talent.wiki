@@ -258,11 +258,12 @@ def main():
     if a.review:
         rv = json.load(open(a.review))
         L += ["", "---", "", "## 🔍 Not counted yet", "",
-              "These look like prod bugs but aren't in the numbers above. Counts will change once they're settled.", "",
+              "These are prod bugs, or look like them, but aren't in the numbers above.", "",
               "**Archived on the board** (can't be tagged, so left out):", ""]
         L += [f"- {link(n)} · {note}" for n, note in rv["archived"]]
-        L += ["", f"**Waiting for a decision** ({len(rv['review'])}):", ""]
-        L += [f"- {link(n)} · {note}" for n, note in rv["review"]]
+        if rv["review"]:
+            L += ["", f"**Waiting for a decision** ({len(rv['review'])}):", ""]
+            L += [f"- {link(n)} · {note}" for n, note in rv["review"]]
     if not_fixed_list:
         L += ["", "**Closed without a fix** (counted as found, and as closed, not fixed):", ""]
         L += [f"- {link(r['number'])} · {'duplicate' if r['stateReason'] == 'DUPLICATE' else 'not planned'} · {title(r)}" for r in not_fixed_list]

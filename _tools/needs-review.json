@@ -17,18 +17,5 @@
    "Dark mode colour contrast on the IAP page, mentions prod (Accessibility audit)"
   ]
  ],
- "review": [
-  [
-   17634,
-   "Hydration mismatch on every page load, opened by Peter: seen in prod or found in code?"
-  ],
-  [
-   17987,
-   "Duplicate ApplicationInsights instance on IAP pages, opened by Peter: seen in prod or found in code?"
-  ],
-  [
-   18007,
-   "PreviewList styling on the job templates page: found in prod?"
-  ]
- ]
+ "review": []
 }
