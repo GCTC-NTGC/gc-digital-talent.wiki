@@ -52,12 +52,12 @@ def fetch_items():
         cursor = page["pageInfo"]["endCursor"]
 
 
-def releases():
+def releases(patches=False):
     out = subprocess.run(["gh", "release", "list", "-R", REPO, "--limit", "300", "--json", "tagName,publishedAt"],
                          capture_output=True, text=True, check=True).stdout
-    # Full (minor) releases only, vX.Y.0. Patch releases are bug fixes, so they don't count as releases here.
+    # Full (minor) releases are vX.Y.0; patch releases (bug fixes) are everything else.
     return [r["publishedAt"][:10] for r in json.loads(out)
-            if r["tagName"].startswith("v") and "-" not in r["tagName"] and r["tagName"].endswith(".0")]
+            if r["tagName"].startswith("v") and "-" not in r["tagName"] and r["tagName"].endswith(".0") != patches]
 
 
 def quarter(d):
@@ -157,6 +157,7 @@ def main():
     win = (bounds(qs[0])[0], bounds(cur)[1])
     rows = [r for r in fetch_items() if win[0] <= r["createdAt"][:10] <= win[1]]
     rel = Counter(quarter(d) for d in releases())
+    patch = Counter(quarter(d) for d in releases(patches=True))
 
     by_q = {k: [r for r in rows if quarter(r["createdAt"]) == k] for k in qs}
     leak = [sum(r["src"] not in EXTERNAL for r in by_q[k]) for k in qs]
@@ -185,7 +186,7 @@ def main():
 
     n = len(qs) - 1
     cb = bounds(cur)
-    nice = lambda v: next(x for x in (4, 8, 12, 16, 20, 24, 28, 32, 40, 50, 60, 80, 100) if x >= v)
+    nice = lambda v: next(x for x in (2, 4, 5, 6, 8, 10, 12, 16, 20, 24, 28, 32, 40, 50, 60, 80, 100) if x >= v)
     src_cur = [(s, sum(r["src"] == s for r in by_q[cur])) for s in SOURCES]
     src_all = [(s, sum(r["src"] == s for r in rows)) for s in SOURCES]
     pb = bounds(prev) if prev else None
@@ -200,6 +201,7 @@ def main():
          f"**Generated:** {today.isoformat()} from the **Found by**, **Found in** and **Bug type** fields on [project {PROJECT}](https://github.com/orgs/{ORG}/projects/{PROJECT})  ",
          f"**Bugs found in prod:** {cell(leak[n], *cb, sources=NOT_H1)}{trend(n)}, plus {cell(h1[n], *cb, sources=['HackerOne'])} from HackerOne and {cell(a11y[n], *cb, sources=['Accessibility audit'])} from the accessibility audit  ",
          f"**Per release:** {per_rel[n]:.1f} ({leak[n]} bugs, {rel[cur]} full releases)  ",
+         f"**Patch releases:** {patch[cur]}  ",
          f"**Open at quarter end:** {still_open[n]}", "",
          "> Every count links to the Bug Report board filtered to those exact issues. Fix a wrong value on the board and the next run picks it up.", "",
          "---", ""]
@@ -211,12 +213,13 @@ def main():
           "Fixed counts bugs fixed that quarter, including ones found earlier.", "",
           xy("All prod bugs found, incl. outside reports (bars) vs fixed (line)", short, [("bar", found_all), ("line", fixed)], "Bugs",
              ["#56606c", "#eb6834"], nice(max(found_all + fixed))), "",
-          xy("Bugs per release (not counting outside reports)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
-          "| Quarter | Found in prod | HackerOne | Accessibility audit | Fixed | Open at quarter end | Full releases | Per release |",
-          "|---------|--------------:|----------:|--------------------:|------:|--------------------:|---------:|------------:|"]
+          xy("Bugs per full release (not counting outside reports)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], nice(max(per_rel))), "",
+          xy("Patch releases per quarter", short, [("bar", [patch[k] for k in qs])], "Patch releases", ["#eb6834"], nice(max(patch[k] for k in qs))), "",
+          "| Quarter | Found in prod | HackerOne | Accessibility audit | Fixed | Open at quarter end | Full releases | Per release | Patch releases |",
+          "|---------|--------------:|----------:|--------------------:|------:|--------------------:|---------:|------------:|---------------:|"]
     for i, k in enumerate(qs):
         b, qb = ("**" if k == cur else ""), bounds(k)
-        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {cell(h1[i], *qb, sources=['HackerOne'])} | {cell(a11y[i], *qb, sources=['Accessibility audit'])} | {fixed[i]} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} |")
+        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {cell(h1[i], *qb, sources=['HackerOne'])} | {cell(a11y[i], *qb, sources=['Accessibility audit'])} | {fixed[i]} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} | {patch[k]} |")
     L.append(f"\nPeak: **{leak[peak]}** in {qs[peak]}.")
 
     L += ["", f"### Who found them since {qs[0]}", "",
@@ -265,7 +268,7 @@ def main():
           "- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.",
           "- **How prod bugs were found for this report:** the `help desk` label, \"Prod\" in the title, HackerOne and `security` issues, issues opened by the help desk, and a keyword search of every Bug for prod, production, talent.canada.ca, Azure, client and \"reported by\". A bug only counts once **Found by** is set on the board.",
           "- Left out of every count: archived board items, issues closed as not planned or as a duplicate, UAT and local issues, and feature requests.",
-          "- **Per release** divides by full releases (vX.Y.0). Patch releases are bug fixes, so they aren't counted as releases.",
+          "- **Per release** divides by full releases (vX.Y.0). **Patch releases** (vX.Y.Z) are bug-fix releases, counted separately as a sign of how urgent the fixes were.",
           "- Quarters are Government of Canada fiscal quarters (fiscal year starts April 1)."]
 
     page = "Prod-Bugs-" + cur.replace(" ", "-")
