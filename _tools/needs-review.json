@@ -23,14 +23,6 @@
    "French copy errors \"reported by a client\", filed by the help desk without the label: Help desk?"
   ],
   [
-   16475,
-   "Ambiguous column error on keyword search plus Excel download in prod: opened by gobyrne in prod. Client to dev lead if gobyrne is Gray?"
-  ],
-  [
-   17188,
-   "Download full dataset not working for the Digital community: opened by gobyrne in prod. Client to dev lead if gobyrne is Gray?"
-  ],
-  [
    17634,
    "Hydration mismatch on every page load, opened by Peter: seen in prod or found in code?"
   ],
