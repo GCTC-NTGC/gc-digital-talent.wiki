@@ -128,25 +128,6 @@ pie showData title Who found them in FY2026-27 Q2
 | Accessibility audit | – | – |
 | **Total** | [**14**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-07-01..2026-09-30%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22%2C%22Accessibility%22%20-reason%3A%22not%20planned%22%20-reason%3Aduplicate) | [**15**](https://github.com/orgs/GCTC-NTGC/projects/8/views/49?filterQuery=found-in%3AProd%20created%3A2026-04-01..2026-06-30%20bug-type%3A%22Functional%20failure%22%2C%22Performance%22%2C%22Noisy%20logs%22%2C%22Sign-in%20and%20availability%22%2C%22Security%22%2C%22Config%22%2C%22UI%20polish%22%2C%22Accessibility%22%20-reason%3A%22not%20planned%22%20-reason%3Aduplicate) |
 
-### Bugs found in FY2026-27 Q2
-
-| Issue | Found by | Bug type | Status | Title |
-|-------|----------|----------|--------|-------|
-| [#17329](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17329) | Client to dev lead | Functional failure | Closed 2026-07-07 | [PROD] Some Talent Requests have incorrect status after running SyncTalentRequests script |
-| [#17468](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17468) | Client to dev lead | Performance | Closed 2026-07-21 | Prod \| No candidates found when removing workstream filter |
-| [#17615](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17615) | Prod monitoring | Noisy logs | Open | Azure logs every message at the ERROR level |
-| [#17632](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17632) | Client to dev lead | Functional failure | Closed 2026-08-24 | Missing development program info in nominations download for some users |
-| [#17715](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17715) | Client to dev lead | Functional failure | Closed 2026-08-14 | UAT & Prod \| Talent Nominations download fail |
-| [#17840](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17840) | Prod monitoring | Sign-in and availability | Open | Prod - HTTP 500s on /app/gcdt persist after Pusher token fix |
-| [#17844](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17844) | Prod monitoring | Functional failure | Open | Overflow issue in prod with annualBudgetAllocation data type |
-| [#17970](https://github.com/GCTC-NTGC/gc-digital-talent/issues/17970) | HackerOne | Security | Open | Security finding (details kept private) |
-| [#18007](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18007) | Smoke testing | UI polish | Open | `PreviewList` component styling is context specific |
-| [#18140](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18140) | HackerOne | Security | Closed 2026-09-25 | Security finding (details kept private) |
-| [#18141](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18141) | HackerOne | Security | Closed 2026-09-25 | Security finding (details kept private) |
-| [#18142](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18142) | HackerOne | Security | Closed 2026-09-25 | Security finding (details kept private) |
-| [#18143](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18143) | HackerOne | Security | Closed 2026-09-28 | Security finding (details kept private) |
-| [#18144](https://github.com/GCTC-NTGC/gc-digital-talent/issues/18144) | HackerOne | Security | Closed 2026-09-25 | Security finding (details kept private) |
-
 ---
 
 ## 📂 Open right now

@@ -249,15 +249,6 @@ def main():
         L.append(f"| {s} | {cell(c, *cb, sources=[s])} | {cell(p, *pb, sources=[s]) if prev else ''} |")
     L.append(f"| **Total** | {cell(len(by_q[cur]), *cb, bold=True)} | {cell(len(by_q[prev]), *pb, bold=True) if prev else ''} |")
 
-    L += ["", f"### Bugs found in {cur}", ""]
-    if this_q:
-        L += ["| Issue | Found by | Bug type | Status | Title |", "|-------|----------|----------|--------|-------|"]
-        for r in this_q:
-            st = "Open" if r["state"] == "OPEN" else f"Closed {r['closedAt'][:10]}"
-            L.append(f"| {link(r['number'])} | {r['src']} | {r['kind']} | {st} | {title(r)} |")
-    else:
-        L.append("None.")
-
     L += ["", "---", "", "## 📂 Open right now", ""]
     L += [f"- {link(r['number'])} · {r['src']} · {title(r)} · open since {r['createdAt'][:10]}" for r in open_now] or ["None."]
 
