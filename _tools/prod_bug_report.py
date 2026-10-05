@@ -17,9 +17,10 @@ from datetime import date, datetime, timedelta
 from urllib.parse import quote
 
 ORG, PROJECT, VIEW, REPO = "GCTC-NTGC", 8, 49, "GCTC-NTGC/gc-digital-talent"
-SOURCES = ["Help desk", "Client to dev lead", "Prod monitoring", "HackerOne", "Smoke testing"]
-TYPES = ["Functional failure", "Performance", "Noisy logs", "Sign-in and availability", "Security", "Config", "UI polish"]
-NOT_H1 = [s for s in SOURCES if s != "HackerOne"]
+SOURCES = ["Help desk", "Client to dev lead", "Prod monitoring", "HackerOne", "Smoke testing", "Accessibility audit"]
+TYPES = ["Functional failure", "Performance", "Noisy logs", "Sign-in and availability", "Security", "Config", "UI polish", "Accessibility"]
+EXTERNAL = ["HackerOne", "Accessibility audit"]  # outside reports, kept out of the leakage numbers
+NOT_H1 = [s for s in SOURCES if s not in EXTERNAL]
 
 
 def gh_graphql(query, **vars):
@@ -107,8 +108,8 @@ def cell(n, start, end, bold=False, **kw):
 
 
 SRC_COLORS = {"Help desk": "#2a78d6", "Client to dev lead": "#eb6834", "Prod monitoring": "#1baf7a",
-              "HackerOne": "#eda100", "Smoke testing": "#e87ba4"}
-TYPE_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#848b94"]
+              "HackerOne": "#eda100", "Smoke testing": "#e87ba4", "Accessibility audit": "#008300"}
+TYPE_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#9085e9", "#848b94"]
 
 
 def xy(title, labels, series, ylabel, colors, top=None, fmt="{:g}"):
@@ -152,9 +153,9 @@ def main():
     rel = Counter(quarter(d) for d in releases())
 
     by_q = {k: [r for r in rows if quarter(r["createdAt"]) == k] for k in qs}
-    no_h1 = [r for r in rows if r["src"] != "HackerOne"]
-    leak = [sum(r["src"] != "HackerOne" for r in by_q[k]) for k in qs]
+    leak = [sum(r["src"] not in EXTERNAL for r in by_q[k]) for k in qs]
     h1 = [sum(r["src"] == "HackerOne" for r in by_q[k]) for k in qs]
+    a11y = [sum(r["src"] == "Accessibility audit" for r in by_q[k]) for k in qs]
     # Fixed, closed-not-fixed and open count every prod bug, HackerOne included, so a row adds up:
     # open last quarter + found + HackerOne - fixed - closed not fixed = open at quarter end.
     closed_in = lambda k: [r for r in rows if r["closedAt"] and quarter(r["closedAt"]) == k]
@@ -162,7 +163,7 @@ def main():
     not_fixed = [sum(r["stateReason"] != "COMPLETED" for r in closed_in(k)) for k in qs]
     not_fixed_list = sorted((r for r in rows if r["closedAt"] and r["stateReason"] != "COMPLETED"), key=lambda r: r["number"])
     still_open = [sum(1 for r in rows if quarter(r["createdAt"]) <= k and not (r["closedAt"] and quarter(r["closedAt"]) <= k)) for k in qs]
-    found_all = [leak[i] + h1[i] for i in range(len(qs))]
+    found_all = [leak[i] + h1[i] + a11y[i] for i in range(len(qs))]
     per_rel = [leak[i] / rel[k] if rel[k] else 0 for i, k in enumerate(qs)]
     peak = max(range(len(qs)), key=lambda i: leak[i])
     short = [k[4:9] + k[-3:] for k in qs]  # "25-26 Q1"
@@ -194,25 +195,25 @@ def main():
     L = [f"# Prod Bugs {cur}", "",
          f"**Fiscal quarter:** {cur} ({span(cur)})  ",
          f"**Generated:** {today.isoformat()} from the **Found by**, **Found in** and **Bug type** fields on [project {PROJECT}](https://github.com/orgs/{ORG}/projects/{PROJECT})  ",
-         f"**Bugs found in prod:** {cell(leak[n], *cb, sources=NOT_H1)}{trend(n)}, plus {cell(h1[n], *cb, sources=['HackerOne'])} from HackerOne  ",
+         f"**Bugs found in prod:** {cell(leak[n], *cb, sources=NOT_H1)}{trend(n)}, plus {cell(h1[n], *cb, sources=['HackerOne'])} from HackerOne and {cell(a11y[n], *cb, sources=['Accessibility audit'])} from the accessibility audit  ",
          f"**Per release:** {per_rel[n]:.1f} ({leak[n]} bugs, {rel[cur]} releases)  ",
          f"**Open at quarter end:** {still_open[n]}", "",
          "> Every count links to the Bug Report board filtered to those exact issues. Fix a wrong value on the board and the next run picks it up.", "",
          "---", ""]
     L += [f"## 📈 Trend since {qs[0]}", "",
           "### Bugs reaching prod", "",
-          "**Found in prod** leaves out HackerOne, and so does **Per release**: they measure what releases let through. "
-          "**Fixed**, **Closed, not fixed** and **Open** include HackerOne, so each row adds up: "
-          "open last quarter + found + HackerOne − fixed − closed, not fixed = open at quarter end. "
+          "**Found in prod** and **Per release** leave out HackerOne and the accessibility audit, which are outside reports: they measure what releases let through. "
+          "**Fixed**, **Closed, not fixed** and **Open** include everything, so each row adds up: "
+          "open last quarter + found + HackerOne + accessibility audit − fixed − closed, not fixed = open at quarter end. "
           "They count issues closed that quarter, including ones found earlier. **Closed, not fixed** means closed as not planned or as a duplicate.", "",
-          xy("All prod bugs found, incl. HackerOne (bars) vs fixed (line)", short, [("bar", found_all), ("line", fixed)], "Bugs",
+          xy("All prod bugs found, incl. outside reports (bars) vs fixed (line)", short, [("bar", found_all), ("line", fixed)], "Bugs",
              ["#56606c", "#eb6834"], nice(max(found_all + fixed))), "",
-          xy("Bugs per release (not counting HackerOne)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
-          "| Quarter | Found in prod | HackerOne | Fixed | Closed, not fixed | Open at quarter end | Releases | Per release |",
-          "|---------|--------------:|----------:|------:|------------------:|--------------------:|---------:|------------:|"]
+          xy("Bugs per release (not counting outside reports)", short, [("line", per_rel)], "Bugs per release", ["#2a78d6"], 2.0), "",
+          "| Quarter | Found in prod | HackerOne | Accessibility audit | Fixed | Closed, not fixed | Open at quarter end | Releases | Per release |",
+          "|---------|--------------:|----------:|--------------------:|------:|------------------:|--------------------:|---------:|------------:|"]
     for i, k in enumerate(qs):
         b, qb = ("**" if k == cur else ""), bounds(k)
-        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {cell(h1[i], *qb, sources=['HackerOne'])} | {fixed[i]} | {not_fixed[i] or '–'} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} |")
+        L.append(f"| {b}{k}{b} | {cell(leak[i], *qb, bold=k == cur, sources=NOT_H1)} | {cell(h1[i], *qb, sources=['HackerOne'])} | {cell(a11y[i], *qb, sources=['Accessibility audit'])} | {fixed[i]} | {not_fixed[i] or '–'} | {still_open[i]} | {rel[k]} | {per_rel[i]:.1f} |")
     L.append(f"\nPeak: **{leak[peak]}** in {qs[peak]}.")
 
     L += ["", f"### Who found them since {qs[0]}", "",
@@ -268,7 +269,7 @@ def main():
 
     L += ["", "---", "",
           "## 📋 Notes", "",
-          "- **Found by:** Help desk (issue has the `help desk` label, or was opened by help desk staff), Client to dev lead, Prod monitoring (prod logs or Azure Monitor), HackerOne, Smoke testing (a team member testing in prod).",
+          "- **Found by:** Help desk (issue has the `help desk` label, or was opened by help desk staff), Client to dev lead, Prod monitoring (prod logs or Azure Monitor), HackerOne, Smoke testing (a team member testing in prod), Accessibility audit (only findings that mention prod; audit findings in UAT have Found in = UAT).",
           "- **Found in:** Prod, UAT or Local. Only Prod is counted here; UAT and Local issues are tracked on the board.",
           "- **Bug type:** set by reading each issue. Feature requests are left out. HackerOne findings show without details.",
           "- **How prod bugs were found for this report:** the `help desk` label, \"Prod\" in the title, HackerOne and `security` issues, issues opened by the help desk, and a keyword search of every Bug for prod, production, talent.canada.ca, Azure, client and \"reported by\". A bug only counts once **Found by** is set on the board.",

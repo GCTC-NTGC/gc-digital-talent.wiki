@@ -11,13 +11,13 @@
   [
    13517,
    "GraphiQL not working on prod site (Smoke testing)"
+  ],
+  [
+   13592,
+   "Dark mode colour contrast on the IAP page, mentions prod (Accessibility audit)"
   ]
  ],
  "review": [
-  [
-   15365,
-   "Broken links found by a link checker run over the source code: not a prod find?"
-  ],
   [
    16082,
    "French copy errors \"reported by a client\", filed by the help desk without the label: Help desk?"
@@ -41,10 +41,6 @@
   [
    18007,
    "PreviewList styling on the job templates page: found in prod?"
-  ],
-  [
-   13142,
-   "Accessibility audit findings on the live site (also #13143, #14510, #14517, #17094): should accessibility testing count as a source?"
   ]
  ]
 }
