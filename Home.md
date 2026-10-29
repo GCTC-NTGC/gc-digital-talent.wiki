@@ -10,6 +10,7 @@ Release notes, deployment runbooks, test plans and quality reports for the dev t
 
 | Version | Date | Type | Risky Rollback | Deployment Steps |
 |---------|------|------|---------------|-----------------|
+| [v2.84.2](v2.84.2) | 2026-10-29 | Patch | ✅ No migrations | — |
 | [v2.84.1](v2.84.1) | 2026-10-29 | Patch | ✅ No migrations | — |
 | [v2.84.0](v2.84.0) | 2026-10-23 | Minor (BREAKING schema) | ⚠️ Check | ✅ Yes |
 | [v2.83.2](v2.83.2) | 2026-10-19 | Patch | ✅ No migrations | — |
